@@ -1847,7 +1847,7 @@ class NovaLmFilter : public rime::Filter {
       const size_t n_syl = zrm.size() / 2;
       co.lm.truncate(0);
       int co_root = co.lm.add(-1, co.cls);
-      auto t_hist = context_helpers::trailing_history(history, (size_t)std::max(0, s1_ctx_chars), false);
+      auto t_hist = context_helpers::trailing_history(history, (size_t)std::max(0, s1_ctx_chars), false, true);
       for (char32_t c : t_hist) {
         char32_t lc = (c >= U'A' && c <= U'Z') ? (c + 32) : c;
         auto vit = co.vocab.find(lc);
@@ -2953,7 +2953,7 @@ class NovaLmFilter : public rime::Filter {
       auto ids = context_helpers::context_tokens(m.tok, context_text(), chars, budget, history_clipped_word_);
       want.insert(want.end(), ids.begin(), ids.end());
     } else {
-      auto text = context_helpers::trailing_history(context_text(), std::min(chars, budget), false);
+      auto text = context_helpers::trailing_history(context_text(), std::min(chars, budget), false, true);
       for (char32_t c : text) want.push_back(token(m, c));
     }
     if (m.lm.has_pinyin_cond() && pinyin_keys && !pinyin_keys->empty()) {
